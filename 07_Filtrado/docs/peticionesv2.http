@@ -1,4 +1,5 @@
-@baseUrl = http://localhost:8080/api/v2/productos
+@baseUrlv2 = http://localhost:8080/api/v2/productos
+@baseUrlv1 = http://localhost:8080/api/v1/productos
 
 GET {{baseUrl}}?query=Hola%20Mundo
 
@@ -9,3 +10,9 @@ GET {{baseUrl}}/todojunto?query=nombre:perfum,precio:25::50,,50::100
 ### Otra estrategia
 
 GET {{baseUrl}}/todoseparado?nombre=perfum&min1=25&max1=50&min2=50&max2=100
+
+### A: precioMin = 80, incluye categoria
+GET {{baseUrlv1}}/search-a?precioMin=80&include=categoria
+
+### A: precioMin = 80, no incluye categoria
+GET {{baseUrlv1}}/search-a?precioMin=80

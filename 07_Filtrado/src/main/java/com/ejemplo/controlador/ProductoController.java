@@ -16,6 +16,7 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
 @Validated
@@ -33,13 +34,14 @@ public class ProductoController {
    @RequestParam(required = false) @DecimalMin("0.0") BigDecimal precioMin,
    @RequestParam(required = false) @DecimalMax("10000.0") BigDecimal precioMax,
    @RequestParam(required = false) String nombreCategoria,
+   @RequestParam(required = false) List<String> include,
    @PageableDefault(size = 10) Pageable pageable) {
   ProductoFilterDTO filtro = new ProductoFilterDTO();
   filtro.setNombre(nombre);
   filtro.setPrecioMin(precioMin);
   filtro.setPrecioMax(precioMax);
   filtro.setNombreCategoria(nombreCategoria);
-  return ResponseEntity.ok(productoService.buscarProductosFiltro(filtro, pageable));
+  return ResponseEntity.ok(productoService.buscarProductosFiltrov2(filtro, pageable, include));
  }
  @GetMapping("/search-b")
  public ResponseEntity<Page<ProductoDTO>> buscarAlternativaB(
