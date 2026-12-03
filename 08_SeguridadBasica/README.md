@@ -1,8 +1,8 @@
-> Note
 
-¡Hola! Como tu docente en **Spring Security**, es un placer guiarte paso a paso por los cimientos de este framework. 
 
-A continuación, exploraremos la arquitectura interna y los componentes esenciales que intervienen en la **autenticación** (quién eres) y el **control de acceso/autorización** (qué tienes permitido hacer) [1-3]. Posteriormente, construiremos una configuración práctica y funcional desde cero.
+¡Hola! Es un placer guiarte paso a paso por los cimientos de **Spring Security**.
+
+A continuación, exploraremos la arquitectura interna y los componentes esenciales que intervienen en la **autenticación** (quién eres) y el **control de acceso/autorización** (qué tienes permitido hacer). Posteriormente, construiremos una configuración práctica y funcional desde cero.
 
 ---
 
@@ -28,6 +28,8 @@ En aplicaciones Servlet, Spring Security se posiciona como una capa de **filtros
 2. **FilterChainProxy**: Es el filtro especial de Spring Security que coordina una o más cadenas de filtros [6].
 3. **SecurityFilterChain**: Contiene la lista ordenada de filtros de seguridad que se aplican a una petición según el patrón de la URL [6-8].
 
+> Tienes más información en [https://docs.spring.io/spring-security/reference/servlet/architecture.html#servlet-filters-review](https://docs.spring.io/spring-security/reference/servlet/architecture.html#servlet-filters-review)
+
 ---
 
 ## 2. Componentes Clave de Autenticación y Control de Acceso
@@ -38,12 +40,14 @@ En aplicaciones Servlet, Spring Security se posiciona como una capa de **filtros
 * **`Authentication`**: Representa tanto las credenciales proporcionadas para autenticarse como al usuario ya autenticado (contiene el *principal*, las credenciales y sus *autoridades/roles*) [2, 11].
 * **`UserDetailsService`**: Interfaz encargada de recuperar los datos del usuario (como nombre, contraseña y permisos) desde un almacén de datos (memoria, base de datos, etc.) a partir del nombre de usuario [12-14].
 * **`UserDetails`**: Objeto que encapsula la información del usuario retornada por el `UserDetailsService` [15, 16].
-* **`AuthenticationManager`**: La API principal que procesa la autenticación [2, 17]. Su implementación estándar más común es **`ProviderManager`**, la cual delega la validación en uno o más **`AuthenticationProvider`** (como `DaoAuthenticationProvider`) [2, 18-20].
+* **`AuthenticationManager`**: La API principal que procesa la autenticación [2, 17]. Su implementación estándar más común es **`ProviderManager`**, la cual delega la validación en uno o más **`AuthenticationProvider`** (como `DaoAuthenticationProvider`) 
 
 ### B. Componentes de Control de Acceso (Autorización)
 * **`GrantedAuthority`**: Representa los permisos o roles individuales asignados al usuario (por ejemplo, `ROLE_USER` o `ROLE_ADMIN`) [2, 12, 21].
 * **`AuthorizationFilter`**: Filtro situado al final de la cadena de seguridad que intercepta la petición HTTP y consulta si el usuario autenticado cumple con las reglas configuradas [22, 23].
-* **`AuthorizationManager`**: Componente que toma la decisión final de otorgar o denegar el acceso a un recurso basándose en las autoridades del `Authentication` [23-25].
+* **`AuthorizationManager`**: Componente que toma la decisión final de otorgar o denegar el acceso a un recurso basándose en las autoridades del `Authentication` 
+
+> Todos estos componentes se ven con mayor detalle en el curso de OW [Fundamentos de Spring Security](https://academia.openwebinars.net/portada/fundamentos-de-spring-security/)
 
 ---
 
@@ -136,12 +140,9 @@ public class SecurityConfig {
 Si creas un controlador con los endpoints correspondientes, podrás verificar el comportamiento mediante peticiones HTTP (o comandos `curl`) [33-35]:
 
 * **Ruta pública**:
-  `GET http://localhost:8080/publico/hola` ➔ **Respuesta 200 OK** (sin credenciales).
+  `GET http://localhost:8080/publico` ➔ **Respuesta 200 OK** (sin credenciales).
 * **Ruta restringida para administradores con credenciales de usuario normal**:
-  `GET http://localhost:8080/admin/dashboard` enviando `juan:user123` ➔ **Respuesta 403 Forbidden** (Autenticado correctamente pero sin el rol `ADMIN`).
+  `GET http://localhost:8080/user` enviando `juan:user123` ➔ **Respuesta 200 OK** (Autenticado correctamente con rol `USER`).
 * **Ruta restringida para administradores con credenciales de administrador**:
-  `GET http://localhost:8080/admin/dashboard` enviando `admin:admin123` ➔ **Respuesta 200 OK**.
+  `GET http://localhost:8080/admin` enviando `admin:admin123` ➔ **Respuesta 200 OK**. Si enviamos `juan:user123` ➔ **Respuesta 403 Forbidden**, autenticado correctamente pero sin privilegios suficientes.
 
----
-
-¿Qué te parece esta estructura arquitectónica? ¿Te gustaría ver cómo migrar esta configuración hacia una base de datos real con JPA o prefieres explorar la protección de métodos mediante anotaciones como `@PreAuthorize`?
