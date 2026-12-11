@@ -30,7 +30,8 @@ public class JwtValidator {
                     .verifyWith(secretKey)
                     .build()
                     .parseSignedClaims(token)
-                    .getBody()
+                    //.getBody()
+                    .getPayload()
                     .getSubject();
 
         } catch (JwtException ex) {
