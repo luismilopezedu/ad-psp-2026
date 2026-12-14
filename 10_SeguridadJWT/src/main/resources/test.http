@@ -1,0 +1,20 @@
+### GET request to example server
+GET http://localhost:8080/api/producto
+
+###
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "juan",
+  "password": "user123"
+}
+
+### Erronea
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "pepe",
+  "password": "user123"
+}
