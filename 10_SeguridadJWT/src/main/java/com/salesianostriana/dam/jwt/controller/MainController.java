@@ -11,6 +11,7 @@ import java.util.List;
 @RequestMapping("/api/producto")
 public class MainController {
 
+
     @GetMapping
     public List<Producto> getAll() {
         return List.of(Producto.builder()

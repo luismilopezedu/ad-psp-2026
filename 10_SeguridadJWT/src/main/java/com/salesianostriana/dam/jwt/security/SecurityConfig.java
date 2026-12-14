@@ -61,6 +61,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+                        .requestMatchers("/api/jwt/**").permitAll()
                         .anyRequest().authenticated()                         // Cualquier otra ruta requiere estar autenticado
                 )
                 .httpBasic(Customizer.withDefaults());                    // Habilita autenticación HTTP Basic

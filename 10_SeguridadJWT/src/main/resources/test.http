@@ -18,3 +18,7 @@ Content-Type: application/json
   "username": "pepe",
   "password": "user123"
 }
+
+
+### Validar token
+GET http://localhost:8080/api/jwt/validate/eyJ0eXBlIjoiSldUIawiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJqdWFuIiwicm9sZSI6IltST0xFX1VTRVJdIiwiaWF0IjoxNzk3MjUwNDA4LCJleHAiOjE3OTczMzY4MDh9.Tf0kZpHIuiq9G80kSdT1nwE5197fM6vV3p4ghcZQaSw
