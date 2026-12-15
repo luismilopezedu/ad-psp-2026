@@ -1,5 +1,7 @@
 ### GET request to example server
 GET http://localhost:8080/api/producto
+Authorization: Bearer eyJ0eXBlIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJqdWFuIiwicm9sZSI6IltST0xFX1VTRVJdIiwiaWF0IjoxNzk3MzMzNjA1LCJleHAiOjE3OTczMzM2NjV9.PtnjxSmKbDzbX705X4PSFmU4Guprij0bXz8ZRu3hvJs
+
 
 ###
 POST http://localhost:8080/auth/login
@@ -22,3 +24,8 @@ Content-Type: application/json
 
 ### Validar token
 GET http://localhost:8080/api/jwt/validate/eyJ0eXBlIjoiSldUIawiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJqdWFuIiwicm9sZSI6IltST0xFX1VTRVJdIiwiaWF0IjoxNzk3MjUwNDA4LCJleHAiOjE3OTczMzY4MDh9.Tf0kZpHIuiq9G80kSdT1nwE5197fM6vV3p4ghcZQaSw
+
+
+### Petición con autenticación
+GET http://localhost:8080/
+Authorization: Bearer eyJ0eXBlIjoiSldUIawiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJqdWFuIiwicm9sZSI6IltST0xFX1VTRVJdIiwiaWF0IjoxNzk3MjUwNDA4LCJleHAiOjE3OTczMzY4MDh9.Tf0kZpHIuiq9G80kSdT1nwE5197fM6vV3p4ghcZQaSw

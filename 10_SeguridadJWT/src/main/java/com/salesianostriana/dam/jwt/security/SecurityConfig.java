@@ -1,5 +1,7 @@
 package com.salesianostriana.dam.jwt.security;
 
+import com.salesianostriana.dam.jwt.security.jwt.JwtAuthenticationFilter;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -17,36 +19,18 @@ import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
 
-    // 1. Codificador de contraseñas mediante algoritmo BCrypt
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        //return new BCryptPasswordEncoder();
-        return PasswordEncoderFactories
-                .createDelegatingPasswordEncoder();
-    }
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    // 2. Definición del UserDetailsService con usuarios guardados en memoria
-    @Bean
-    public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder) {
-        UserDetails usuarioEstandar = User.builder()
-                .username("juan")
-                .password(passwordEncoder.encode("user123"))
-                .roles("USER")
-                .build();
 
-        UserDetails usuarioAdmin = User.builder()
-                .username("admin")
-                .password(passwordEncoder.encode("admin123"))
-                .roles("USER", "ADMIN")
-                .build();
 
-        return new InMemoryUserDetailsManager(usuarioEstandar, usuarioAdmin);
-    }
+
 
 
     @Bean
@@ -64,7 +48,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/jwt/**").permitAll()
                         .anyRequest().authenticated()                         // Cualquier otra ruta requiere estar autenticado
                 )
-                .httpBasic(Customizer.withDefaults());                    // Habilita autenticación HTTP Basic
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
