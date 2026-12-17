@@ -1,15 +1,24 @@
 ### GET request to example server
 GET http://localhost:8080/api/producto
-Authorization: Bearer eyJ0eXBlIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJqdWFuIiwicm9sZSI6IltST0xFX1VTRVJdIiwiaWF0IjoxNzk3MzMzNjA1LCJleHAiOjE3OTczMzM2NjV9.PtnjxSmKbDzbX705X4PSFmU4Guprij0bXz8ZRu3hvJs
+Authorization: Bearer eyJ0eXBlIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJqdWFuIiwicm9sZSI6IltST0xFX1VTRVJdIiwiaWF0IjoxNzk3NDk5OTQ3LCJleHAiOjE3OTc1MDAwMDd9.ZO8fovwexnBA0V5bDoaQIAH8BMX_hEis9JFuNXI7s2A
 
 
-###
+### Login USER
 POST http://localhost:8080/auth/login
 Content-Type: application/json
 
 {
   "username": "juan",
   "password": "user123"
+}
+
+### Login Admin
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
 }
 
 ### Erronea
@@ -29,3 +38,16 @@ GET http://localhost:8080/api/jwt/validate/eyJ0eXBlIjoiSldUIawiYWxnIjoiSFMyNTYif
 ### Petición con autenticación
 GET http://localhost:8080/
 Authorization: Bearer eyJ0eXBlIjoiSldUIawiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJqdWFuIiwicm9sZSI6IltST0xFX1VTRVJdIiwiaWF0IjoxNzk3MjUwNDA4LCJleHAiOjE3OTczMzY4MDh9.Tf0kZpHIuiq9G80kSdT1nwE5197fM6vV3p4ghcZQaSw
+
+
+### Crear producto como Admin
+POST http://localhost:8080/api/producto
+Content-Type: application/json
+Authorization: Bearer eyJ0eXBlIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJbUk9MRV9BRE1JTiwgUk9MRV9VU0VSXSIsImlhdCI6MTc5NzUwMDUzMywiZXhwIjoxNzk3NTAwNTkzfQ.sBPEOUcbQOTxucCBl51cHCDyhnEH9w7aumhruKcdAH4
+
+
+
+{
+  "id": 2,
+  "nombre": "Café con leche"
+}

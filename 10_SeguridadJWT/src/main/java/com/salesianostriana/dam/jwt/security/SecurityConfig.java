@@ -46,6 +46,7 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers("/api/jwt/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/producto").hasRole("ADMIN")
                         .anyRequest().authenticated()                         // Cualquier otra ruta requiere estar autenticado
                 )
                 .exceptionHandling(excep ->
